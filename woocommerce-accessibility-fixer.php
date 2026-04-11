@@ -6,8 +6,8 @@
  * Version: 1.0.0
  * Requires at least: 5.8
  * Requires PHP: 7.4
- * Author: Your Name or Agency
- * Author URI: https://example.com
+ * Author: AmazingPlugins
+ * Author URI: https://amazingplugins.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: woocommerce-accessibility-fixer
