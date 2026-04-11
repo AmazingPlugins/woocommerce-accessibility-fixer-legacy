@@ -14,41 +14,34 @@ class REST_Controller extends WP_REST_Controller
 {
     protected string $namespace = 'wcaf/v1';
 
-    public static function register_routes(): void
-    {
-        $controller = new self();
-        $controller->register_routes();
-    }
-
     public function register_routes(): void
     {
         register_rest_route($this->namespace, '/scan', [
             'methods'  => WP_REST_Server::CREATABLE,
             'callback' => [$this, 'triggerScan'],
-            'permission_callback' => ['AmazingPlugins\WCAF\API\REST_Controller', 'permissionCheck'],
+            'permission_callback' => [$this, 'permissionCheck'],
         ]);
 
         register_rest_route($this->namespace, '/report', [
             'methods'  => WP_REST_Server::READABLE,
             'callback' => [$this, 'getReport'],
-            'permission_callback' => ['AmazingPlugins\WCAF\API\REST_Controller', 'permissionCheck'],
+            'permission_callback' => [$this, 'permissionCheck'],
         ]);
 
         register_rest_route($this->namespace, '/fixes', [
             'methods'  => WP_REST_Server::READABLE,
             'callback' => [$this, 'listFixes'],
-            'permission_callback' => ['AmazingPlugins\WCAF\API\REST_Controller', 'permissionCheck'],
+            'permission_callback' => [$this, 'permissionCheck'],
         ]);
     }
 
-    public static function permissionCheck(): bool
+    public function permissionCheck(): bool
     {
         return current_user_can('manage_options');
     }
 
     public function triggerScan(WP_REST_Request $request): WP_REST_Response
     {
-        // For agency bulk scan support — placeholder for MVP.
         return new WP_REST_Response(['message' => 'Scan endpoint — agency bulk scan coming in Phase 3'], 200);
     }
 

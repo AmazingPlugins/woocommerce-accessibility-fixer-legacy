@@ -55,7 +55,7 @@ class Page_Scanner implements Scanner_Interface
 
         // 6. Form label association.
         $inputs = $xpath->query('//input[not(@aria-label) and not(@aria-labelledby) and not(ancestor::label)]');
-        $ unlabeledCount = 0;
+        $unlabeledCount = 0;
         foreach ($inputs as $input) {
             $type = strtolower($input->getAttribute('type'));
             if (in_array($type, ['hidden', 'submit', 'button', 'reset', 'image'], true)) {

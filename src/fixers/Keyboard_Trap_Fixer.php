@@ -10,21 +10,20 @@ class Keyboard_Trap_Fixer implements Fixer_Interface
 
     public function apply(): bool
     {
-        // Fix: ensure modals close on Escape and Tab cycles correctly.
         add_action('wp_footer', function () {
-            echo "<script>
+            echo '<script>
             (function() {
-                document.addEventListener('keydown', function(e) {
-                    if (e.key === 'Escape') {
-                        var openModals = document.querySelectorAll('.woocommerce-modal, .modal[aria-modal="true"], .woocommerce-lightbox');
+                document.addEventListener("keydown", function(e) {
+                    if (e.key === "Escape") {
+                        var openModals = document.querySelectorAll(".woocommerce-modal, [aria-modal=true], .woocommerce-lightbox");
                         openModals.forEach(function(modal) {
-                            var closeBtn = modal.querySelector('button[aria-label=\"Close\"], .wc-modal-close, [data-dismiss=\"modal\"]');
+                            var closeBtn = modal.querySelector("button[aria-label=Close], .wc-modal-close, [data-dismiss=modal]");
                             if (closeBtn) closeBtn.click();
                         });
                     }
                 });
             })();
-            </script>";
+            </script>';
         });
         return true;
     }
