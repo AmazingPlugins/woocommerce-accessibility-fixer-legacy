@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+*.log
+wp-content/uploads/
+vendor/
+node_modules/
+dist/
+build/
+.phpunit.cache/
+phpunit.xml
+phpunit.xml.dist
+composer.lock
+.idea/
+.vscode/
+*.swp
+*.swo
