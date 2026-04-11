@@ -74,9 +74,6 @@ class Heading_Hierarchy_Fixer implements Fixer_Interface
         $doc->loadHTML('<div xmlns=\"http://www.w3.org/1999/xhtml\">' . $encoded . '</div>');
         $xpath = new \DOMXPath($doc);
 
-        // Only process headings inside body div (skip if doc wrapped in html/body).
-        $body_div = $xpath->query('//div[@xmlns and not(@xmlns="http://www.w3.org/1999/xhtml"]/following-sibling::node())');
-
         // Check if any h3 exists.  If not, demote the deepest orphan headings.
         $has_h3 = $xpath->query('//h3')->length > 0;
 

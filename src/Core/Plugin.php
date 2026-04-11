@@ -6,6 +6,8 @@ namespace AmazingPlugins\WCAF\Core;
 use AmazingPlugins\WCAF\Admin\Admin;
 use AmazingPlugins\WCAF\Frontend\Frontend_Hooks;
 use AmazingPlugins\WCAF\Scanner\Store_Scanner;
+use AmazingPlugins\WCAF\Admin\Dashboard;
+use AmazingPlugins\WCAF\Controllers\ReportController;
 use AmazingPlugins\WCAF\Reports\Report_Generator;
 
 /**
@@ -128,6 +130,18 @@ class Plugin
 
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         dbDelta($sql);
+    }
+
+    public static function addReportSubmenuPage(): void
+    {
+        add_submenu_page(
+            Config::MENU_SLUG,
+            esc_html__('Compliance Report', 'woocommerce-accessibility-fixer'),
+            esc_html__('View Report', 'woocommerce-accessibility-fixer'),
+            'manage_options',
+            'wcaf-report',
+            [ReportController::class, 'renderView']
+        );
     }
 
     public static function register_rest_routes(): void

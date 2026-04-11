@@ -76,3 +76,148 @@
     font-size: 14px;
     margin-top: 4px;
 }
+
+/* Report view */
+.wcaf-report-summary {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+.wcaf-severity-card h2 {
+    font-size: 14px;
+    color: #646970;
+    margin-bottom: 4px;
+}
+.wcaf-severity-count {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+}
+.wcaf-severity-critical .wcaf-severity-count { color: #d63638; }
+.wcaf-severity-major    .wcaf-severity-count { color: #ea7000; }
+.wcaf-severity-minor    .wcaf-severity-count { color: #007cba; }
+.wcaf-severity-total    .wcaf-severity-count { color: #1d2327; }
+
+.wcaf-badge {
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-block;
+}
+.wcaf-badge-critical { background: #d63638; color: #fff; }
+.wcaf-badge-major    { background: #ea7000; color: #fff; }
+.wcaf-badge-minor    { background: #007cba; color: #fff; }
+
+.wcaf-report-actions {
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.wcaf-report-page {
+    margin-bottom: 24px;
+}
+.wcaf-report-page-title {
+    font-size: 16px;
+    word-break: break-all;
+}
+.wcaf-report-table {
+    margin-top: 12px;
+}
+.wcaf-report-table th {
+    white-space: nowrap;
+}
+.wcaf-report-table td code {
+    font-size: 12px;
+    word-break: break-all;
+}
+
+/* Upgrade banner */
+.wcaf-upgrade-banner {
+    background: linear-gradient(135deg, #f0b429 0%, #ea7000 100%);
+    border-left: 4px solid #d63638;
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.wcaf-upgrade-banner h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: #000;
+}
+.wcaf-upgrade-banner p {
+    margin: 0;
+    color: #333;
+}
+.wcaf-upgrade-banner .button {
+    background: #fff;
+    border-color: #333;
+    color: #333;
+    font-weight: 700;
+}
+.wcaf-upgrade-banner .button:hover {
+    background: #f0f0f1;
+}
+
+/* Fixer toggle panel */
+.wcaf-fixer-panel {
+    margin-bottom: 20px;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.wcaf-fixer-panel-header {
+    background: #f0f0f1;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+.wcaf-fixer-panel-header h3 {
+    margin: 0;
+    font-size: 15px;
+}
+.wcaf-fixer-panel-body {
+    padding: 16px;
+    background: #fff;
+    display: none;
+}
+.wcaf-fixer-panel.open .wcaf-fixer-panel-body {
+    display: block;
+}
+.wcaf-fixer-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f1;
+}
+.wcaf-fixer-row:last-child {
+    border-bottom: none;
+}
+.wcaf-fixer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.wcaf-fixer-status {
+    font-size: 12px;
+    color: #646970;
+}
+.wcaf-fixer-status.active { color: #008a20; font-weight: 600; }
+.wcaf-fixer-status.inactive { color: #646970; }
+.wcaf-fixer-status.error { color: #d63638; }
+
+/* Scan history table */
+.wcaf-history-table {
+    margin-top: 20px;
+}
+.wcaf-history-table .column-url {
+    max-width: 300px;
+    word-break: break-all;
+}
