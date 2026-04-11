@@ -56,11 +56,14 @@ spl_autoload_register(function (string $class): void {
  */
 function bootstrap(): void
 {
-    require_once WCAF_PLUGIN_DIR . 'src/Core/Plugin.php';
     require_once WCAF_PLUGIN_DIR . 'src/Core/Config.php';
     require_once WCAF_PLUGIN_DIR . 'src/Core/Logger.php';
+    require_once WCAF_PLUGIN_DIR . 'src/Core/Plugin.php';
 
     add_action('plugins_loaded', [Core\Plugin::class, 'init']);
+
+    // Deferred setup hook — runs once after activation in an admin context.
+    add_action('wcaf_deferred_setup', [Core\Plugin::class, 'runDeferredSetup']);
 }
 
 bootstrap();

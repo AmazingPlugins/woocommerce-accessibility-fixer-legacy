@@ -55,6 +55,22 @@ class Store_Scanner
 
     public static function getStoredResults(): ?array
     {
-        return get_transient(Config::SCAN_TRANSIENT);
+        $results = get_transient(Config::SCAN_TRANSIENT);
+
+        // Validate structure to prevent passing malformed data to the dashboard.
+        if (! is_array($results)) {
+            return null;
+        }
+        if (! array_key_exists('scanned_at', $results)) {
+            return null;
+        }
+        if (! array_key_exists('pages', $results) || ! is_array($results['pages'])) {
+            return null;
+        }
+        if (! array_key_exists('summary', $results) || ! is_array($results['summary'])) {
+            return null;
+        }
+
+        return $results;
     }
 }

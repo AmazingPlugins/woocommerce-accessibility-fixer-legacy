@@ -18,13 +18,13 @@ class Report_Generator
             }
             $output .= "Page: " . esc_url($url) . "\n";
             foreach ($violations as $key => $v) {
-                $output .= sprintf(
-                    "  [%s] %s (WCAG %s)\n    → %s\n",
-                    strtoupper($v['severity'] ?? 'minor'),
-                    Config::getFixLabel($key),
-                    Config::WCAG_CRITERIA[$key] ?? '?',
-                    $v['message'] ?? ''
-                );
+                // Use concatenation instead of sprintf to avoid format-string issues
+                // with user-controlled message values.
+                $severity = strtoupper($v['severity'] ?? 'minor');
+                $label = Config::getFixLabel($key);
+                $wcag = Config::WCAG_CRITERIA[ $key ] ?? '?';
+                $msg = $v['message'] ?? '';
+                $output .= "  [{$severity}] {$label} (WCAG {$wcag})\n    → {$msg}\n";
             }
             $output .= "\n";
         }
