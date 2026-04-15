@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: WooCommerce Accessibility Auto-Fixer
- * Plugin URI: https://example.com/woocommerce-accessibility-fixer
+ * Plugin URI: https://amazingplugins.com/plugins/woocommerce-accessibility-fixer
  * Description: One-click WCAG 2.1 AA compliance fixes for WooCommerce stores. Automatically fixes missing alt text, keyboard navigation, focus indicators, form labels, color contrast, and more.
  * Version: 1.0.0
  * Requires at least: 5.8

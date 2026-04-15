@@ -1,4 +1,4 @@
-# WooCommerce Accessibility Auto-Fixer
+# WooCommerce Accessibility Auto-Fixer by AmazingPlugins
 
 One-click WCAG 2.1 AA compliance fixes for WooCommerce stores. Automatically detects and fixes missing alt text, keyboard navigation traps, focus indicators, form labels, color contrast, heading hierarchy, and ARIA landmark issues.
 
