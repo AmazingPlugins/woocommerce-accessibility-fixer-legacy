@@ -1,16 +1,26 @@
-.DS_Store
-Thumbs.db
-*.log
-wp-content/uploads/
-vendor/
-node_modules/
-dist/
-build/
-.phpunit.cache/
-phpunit.xml
-phpunit.xml.dist
+# Dependencies
+/vendor/
+/node_modules/
 composer.lock
-.idea/
-.vscode/
+
+# Build artifacts
+*.min.css
+*.min.js
+
+# IDE
+/.idea/
+/.vscode/
 *.swp
 *.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PHPUnit
+.phpunit.result.cache
+/coverage/
+
+# WordPress
+/wp-content/
+/wp-uploads/
