@@ -18,6 +18,9 @@ class Heading_Hierarchy_Fixer implements Fixer_Interface
 {
     private const HOOK_PRIORITY = 20;
 
+    /** @var bool Prevents double-processing within the same PHP process. */
+    private static bool $applied = false;
+
     public function getKey(): string
     {
         return 'heading_hierarchy';
@@ -49,11 +52,10 @@ class Heading_Hierarchy_Fixer implements Fixer_Interface
     public static function fixHeadings(string $content): string
     {
         // Prevent double-processing in same request.
-        static $applied = false;
-        if ($applied) {
+        if (self::$applied) {
             return $content;
         }
-        $applied = true;
+        self::$applied = true;
 
         // Guard: skip empty or non-HTML content.
         if (empty($content) || ! str_contains($content, '<h')) {
@@ -108,5 +110,13 @@ class Heading_Hierarchy_Fixer implements Fixer_Interface
 
         // Fallback: if extraction failed, return original content.
         return $output ?: $content;
+    }
+
+    /**
+     * Reset the applied flag. Used by tests to allow repeated calls in the same process.
+     */
+    public static function reset(): void
+    {
+        self::$applied = false;
     }
 }

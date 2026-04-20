@@ -16,6 +16,9 @@ class Form_Label_Fixer implements Fixer_Interface
 {
     private const HOOK_PRIORITY = 20;
 
+    /** @var bool Prevents double-processing within the same PHP process (e.g. WP Rocket re-entrant calls). */
+    private static bool $applied = false;
+
     private const SKIP_TYPES = [
         'hidden' => true,
         'submit' => true,
@@ -56,11 +59,10 @@ class Form_Label_Fixer implements Fixer_Interface
      */
     public static function injectAriaLabels(string $content): string
     {
-        static $applied = false;
-        if ($applied) {
+        if (self::$applied) {
             return $content;
         }
-        $applied = true;
+        self::$applied = true;
 
         if (empty($content) || ! str_contains($content, '<input')) {
             return $content;
@@ -115,5 +117,13 @@ class Form_Label_Fixer implements Fixer_Interface
         }
 
         return $output ?: $content;
+    }
+
+    /**
+     * Reset the applied flag. Used by tests to allow repeated calls in the same process.
+     */
+    public static function reset(): void
+    {
+        self::$applied = false;
     }
 }

@@ -1,0 +1,17 @@
+# Files excluded from the WordPress.org distribution zip
+/.git/
+/.gitignore
+/.distignore
+/tests/
+/vendor/
+/node_modules/
+/coverage/
+/.phpunit.result.cache
+*.md
+composer.json
+composer.lock
+phpunit.xml
+phpcs.xml
+phpstan.xml
+webpack.config.js
+tailwind.config.js
