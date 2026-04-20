@@ -72,7 +72,8 @@ class Heading_Hierarchy_Fixer implements Fixer_Interface
          * spurious <html><body> wrappers.  Use ISO-8859-1 fallback encoding if
          * mb_convert_encoding fails.
          */
-        $encoded = mb_convert_encoding($content, 'HTML-ENTITIES', $charset);
+        // @ suppresses E_USER_DEPRECATED from mb_convert_encoding in PHP 8.x.
+        $encoded = @mb_convert_encoding($content, 'HTML-ENTITIES', $charset);
         $doc->loadHTML('<div xmlns=\"http://www.w3.org/1999/xhtml\">' . $encoded . '</div>');
         $xpath = new \DOMXPath($doc);
 

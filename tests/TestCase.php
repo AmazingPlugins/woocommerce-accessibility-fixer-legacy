@@ -25,4 +25,12 @@ abstract class TestCase extends BaseTestCase
             $message ?: "Expected '{$needle}' to be contained in string"
         );
     }
+
+    protected function assertStringNotContains(string $needle, string $haystack, string $message = ''): void
+    {
+        $this->assertFalse(
+            str_contains($haystack, $needle),
+            $message ?: "Expected '{$needle}' NOT to be contained in string"
+        );
+    }
 }

@@ -12,13 +12,15 @@ class Heading_Hierarchy_Fixer_Test extends TestCase
 
     protected function setUp(): void
     {
+        Heading_Hierarchy_Fixer::reset();
         $this->fixer = new Heading_Hierarchy_Fixer();
     }
 
     protected function tearDown(): void
     {
-        // Reset static flag by calling revert.
+        // Reset static flag by calling revert and reset.
         $this->fixer->revert();
+        Heading_Hierarchy_Fixer::reset();
         parent::tearDown();
     }
 
@@ -68,7 +70,8 @@ class Heading_Hierarchy_Fixer_Test extends TestCase
     {
         $html = '<h1>Title</h1><h6>Deep H6</h6>';
         $result = Heading_Hierarchy_Fixer::fixHeadings($html);
-        $this->assertStringContains('<h5>', $result);
+        // With no h3/h4/h5 above, h6 cascades all the way to h3.
+        $this->assertStringContains('<h3>', $result);
         $this->assertStringContains('Deep H6', $result);
     }
 

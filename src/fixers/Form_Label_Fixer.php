@@ -72,7 +72,8 @@ class Form_Label_Fixer implements Fixer_Interface
         $charset = mb_internal_encoding();
         $doc = new \DOMDocument();
 
-        $encoded = mb_convert_encoding($content, 'HTML-ENTITIES', $charset);
+        // @ suppresses E_USER_DEPRECATED from mb_convert_encoding in PHP 8.x.
+        $encoded = @mb_convert_encoding($content, 'HTML-ENTITIES', $charset);
         // Wrap to prevent DOMDocument from adding html/body wrappers.
         $doc->loadHTML('<div xmlns=\"http://www.w3.org/1999/xhtml\">' . $encoded . '</div>');
         $xpath = new \DOMXPath($doc);
@@ -94,26 +95,47 @@ class Form_Label_Fixer implements Fixer_Interface
 
             // Check for implicit label: <label for="id"><input id="id">.
             $id = $input->getAttribute('id');
+            $hasExplicitOrImplicitLabel = false;
             if ($id !== '') {
                 $labels = $xpath->query('//label[@for="' . $id . '"]');
-                if ($labels->length === 0) {
-                    // No explicit or implicit label — check for previous sibling text.
-                    $prev = $input->previousSibling;
-                    if ($prev && $prev->nodeType === XML_TEXT_NODE) {
+                if ($labels->length > 0) {
+                    $hasExplicitOrImplicitLabel = true;
+                }
+            }
+
+            if (! $hasExplicitOrImplicitLabel) {
+                // No explicit or implicit label — check for previous sibling text.
+                // Traverse previous siblings to find a non-empty text node or element.
+                $prev = $input->previousSibling;
+                while ($prev) {
+                    if ($prev->nodeType === XML_TEXT_NODE) {
                         $text = trim($prev->textContent);
                         if ($text !== '') {
                             $input->setAttribute('aria-label', esc_attr(wp_strip_all_tags($text)));
+                            break;
+                        }
+                    } elseif ($prev->nodeType === XML_ELEMENT_NODE) {
+                        $text = trim($prev->textContent);
+                        if ($text !== '') {
+                            $input->setAttribute('aria-label', esc_attr(wp_strip_all_tags($text)));
+                            break;
                         }
                     }
+                    $prev = $prev->previousSibling;
                 }
             }
         }
 
-        // Extract inner div content.
-        $nodes = $xpath->query('//div[@xmlns]/node()');
-        $output = '';
-        foreach ($nodes as $node) {
-            $output .= $doc->saveHTML($node);
+        // Extract the wrapper div's content by saving the div itself, then
+        // strip the opening and closing div tags to avoid double-serialization.
+        $divs = $xpath->query('//div[@xmlns]');
+        if ($divs->length > 0) {
+            $divHtml = $doc->saveHTML($divs->item(0));
+            // Strip the opening <div...> and closing </div> tags.
+            $output = preg_replace('#^<div[^>]*>#', '', $divHtml);
+            $output = preg_replace('#</div>$#', '', $output);
+        } else {
+            $output = '';
         }
 
         return $output ?: $content;
