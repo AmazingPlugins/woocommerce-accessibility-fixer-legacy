@@ -48,6 +48,13 @@ if (! function_exists('wp_add_inline_script')) {
 if (! function_exists('wp_dequeue_script')) {
     function wp_dequeue_script($handle) { return true; }
 }
+if (! function_exists('wp_strip_all_tags')) {
+    function wp_strip_all_tags(string $string): string {
+        $string = strip_tags($string);
+        // strip_tags only removes tags; trim any leftover whitespace.
+        return trim($string);
+    }
+}
 if (! function_exists('add_filter')) {
     function add_filter($tag, $callback, $priority = 10, $accepted_args = 1) { return true; }
 }

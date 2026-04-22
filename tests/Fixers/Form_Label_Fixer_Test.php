@@ -12,7 +12,14 @@ class Form_Label_Fixer_Test extends TestCase
 
     protected function setUp(): void
     {
+        Form_Label_Fixer::reset();
         $this->fixer = new Form_Label_Fixer();
+    }
+
+    protected function tearDown(): void
+    {
+        Form_Label_Fixer::reset();
+        parent::tearDown();
     }
 
     public function testGetKey(): void
@@ -34,18 +41,20 @@ class Form_Label_Fixer_Test extends TestCase
 
     public function testInjectAriaLabelSkipsInputsWithExistingAriaLabel(): void
     {
+        // Input with existing aria-label should be skipped (no new aria-label added).
         $html = $this->wrapHtml('<input type="text" placeholder="Name" aria-label="Already set">');
         $result = Form_Label_Fixer::injectAriaLabels($html);
         $this->assertStringContains('aria-label="Already set"', $result);
-        $this->assertStringContains('aria-label="Name"', $result);
+        $this->assertStringNotContains('aria-label="Name"', $result);
     }
 
     public function testInjectAriaLabelSkipsSubmitButtons(): void
     {
+        // Submit buttons should be skipped (no aria-label added).
         $html = $this->wrapHtml('<input type="submit" placeholder="Send">');
         $result = Form_Label_Fixer::injectAriaLabels($html);
         $this->assertStringContains('<input type="submit"', $result);
-        $this->assertStringContains('aria-label', $result);
+        $this->assertStringNotContains('aria-label', $result);
     }
 
     public function testInjectAriaLabelSkipsHiddenInputs(): void
@@ -60,7 +69,7 @@ class Form_Label_Fixer_Test extends TestCase
         // <input id="x"> followed by <label for="x"> — should NOT add aria-label.
         $html = $this->wrapHtml('<input id="my-field" type="text"><label for="my-field">My Field</label>');
         $result = Form_Label_Fixer::injectAriaLabels($html);
-        $this->assertStringContains('aria-label', $result);
+        $this->assertStringNotContains('aria-label', $result);
     }
 
     public function testInjectAriaLabelHandlesEmptyContent(): void
